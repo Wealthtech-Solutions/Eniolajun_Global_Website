@@ -1,9 +1,36 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { MapPin, Calendar, Award, PhoneCall } from "lucide-react";
 import { projects } from "../data/projectsData";
 
+const referenceLetters = [
+  {
+    client: "Anset Group",
+    file: "ANSET GROUP Reference Letter.png",
+    thumbnail: "anset-group-reference-letter-preview.jpg",
+  },
+  {
+    client: "Netcore",
+    file: "NETCORE Reference Letter.png",
+    thumbnail: "netcore-reference-letter-preview.jpg",
+  },
+  {
+    client: "Stephano Integrated Services Ltd",
+    file: "STEPHANO INTEGRATED SERVICES LTD Reference Letter.png",
+    thumbnail: "stephano-integrated-services-reference-letter-preview.jpg",
+  },
+];
+
 export default function ProjectsPage() {
   const [activeFilter, setActiveFilter] = useState("All");
+  const [selectedLetter, setSelectedLetter] = useState(null);
+  const [isZoomed, setIsZoomed] = useState(false);
+  const letterDialog = useRef(null);
+
+  useEffect(() => {
+    if (selectedLetter) {
+      letterDialog.current.showModal();
+    }
+  }, [selectedLetter]);
 
   const categories = [
     "All",
@@ -118,6 +145,107 @@ export default function ProjectsPage() {
           </div>
         </div>
       </section>
+
+      <section
+        id="client-reference-letters"
+        aria-labelledby="client-reference-letters-heading"
+        className="scroll-mt-48 border-t border-slate-200 py-12 sm:py-16"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2
+            id="client-reference-letters-heading"
+            className="mb-6 sm:mb-8 text-2xl sm:text-3xl font-bold tracking-tight text-slate-900"
+          >
+            Client Reference Letters
+          </h2>
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {referenceLetters.map((letter) => (
+              <li
+                key={letter.file}
+                className="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-xs"
+              >
+                <div className="flex justify-center border-b border-slate-200 bg-slate-100 p-4">
+                  <img
+                    src={`/images/projects/${letter.thumbnail}`}
+                    alt=""
+                    width="420"
+                    height="593"
+                    loading="lazy"
+                    className="h-48 w-auto rounded-sm border border-slate-200 bg-white shadow-sm"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col items-start gap-4 p-5 sm:p-6">
+                  <h3 className="flex-1 text-lg font-bold text-slate-900">
+                    {letter.client}
+                  </h3>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedLetter(letter)}
+                    aria-haspopup="dialog"
+                    aria-label={`View reference letter from ${letter.client}`}
+                    className="inline-flex cursor-pointer items-center rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+                  >
+                    View reference letter
+                  </button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <dialog
+        ref={letterDialog}
+        aria-labelledby="reference-letter-dialog-title"
+        onClick={(event) => {
+          if (event.target === event.currentTarget) {
+            event.currentTarget.close();
+          }
+        }}
+        onClose={() => {
+          setSelectedLetter(null);
+          setIsZoomed(false);
+        }}
+        className="m-auto max-h-[90dvh] w-11/12 max-w-4xl flex-col overflow-hidden rounded-2xl bg-white p-0 text-slate-900 shadow-2xl open:flex backdrop:bg-slate-950/75"
+      >
+        <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-slate-200 px-4 py-3 sm:px-6">
+          <h2 id="reference-letter-dialog-title" className="text-base font-bold sm:text-lg">
+            {selectedLetter?.client} Reference Letter
+          </h2>
+          <div className="flex gap-2">
+            <button
+              type="button"
+              onClick={() => letterDialog.current.close()}
+              className="cursor-pointer rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsZoomed(!isZoomed)}
+              className="cursor-pointer rounded-lg bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-800 hover:bg-emerald-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+            >
+              {isZoomed ? "Zoom out" : "Zoom in"}
+            </button>
+          </div>
+        </header>
+        <div
+          className="min-h-0 overflow-auto overscroll-contain bg-slate-100 p-2 sm:p-4"
+          role="region"
+          aria-label="Letter scan"
+          tabIndex={0}
+        >
+          {selectedLetter && (
+            <img
+              src={`/images/projects/${encodeURIComponent(selectedLetter.file)}`}
+              alt={`Scanned reference letter from ${selectedLetter.client}`}
+              width="2491"
+              height="3518"
+              className={`mx-auto block h-auto w-full rounded-sm ${isZoomed ? "min-w-[64rem]" : ""}`}
+            />
+          )}
+        </div>
+      </dialog>
 
       {/* Projects Contact CTA */}
       <section className="py-16 bg-slate-900 text-white">

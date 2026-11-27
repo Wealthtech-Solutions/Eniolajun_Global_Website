@@ -13,6 +13,7 @@ import {
 import { stats } from "../data/servicesData";
 import { projects, testimonials } from "../data/projectsData";
 import FullViewHeroSlider from "../components/FullViewHeroSlider";
+import WelcomePopup from "../components/WelcomePopup";
 
 const featuredServices = [
   {
@@ -56,6 +57,7 @@ const featuredServices = [
 export default function HomePage() {
   return (
     <div className="bg-white text-slate-900">
+      <WelcomePopup />
       {/* 1. Full Viewport Hero Slider */}
       <FullViewHeroSlider />
 
@@ -364,6 +366,12 @@ export default function HomePage() {
               );
             })}
           </div>
+          <Link
+            to="/projects#client-reference-letters"
+            className="mt-6 inline-flex items-center rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700"
+          >
+            View client reference letters
+          </Link>
         </div>
       </section>
 

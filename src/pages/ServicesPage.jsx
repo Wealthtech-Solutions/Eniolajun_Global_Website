@@ -1,13 +1,10 @@
-import React, { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import React, { useState } from "react";
 import { ArrowUpRight, Search } from "lucide-react";
 import { services } from "../data/servicesData";
 
 export default function ServicesPage() {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const location = useLocation();
-
   const categories = [
     "All",
     "Estate & Property",
@@ -15,18 +12,6 @@ export default function ServicesPage() {
     "Maintenance & Engineering",
     "Consultancy",
   ];
-
-  useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.replace("#", "");
-      const el = document.getElementById(id);
-      if (el) {
-        setTimeout(() => {
-          el.scrollIntoView({ behavior: "smooth", block: "start" });
-        }, 100);
-      }
-    }
-  }, [location.hash]);
 
   const filteredServices = services.filter((srv) => {
     const matchesCategory =
