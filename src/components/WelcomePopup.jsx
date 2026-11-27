@@ -42,7 +42,7 @@ export default function WelcomePopup() {
             className="h-36 w-full object-cover object-top sm:h-56"
           />
           <figcaption className="absolute bottom-3 left-3 rounded bg-slate-950/85 px-2 py-1 text-xs font-medium text-white">
-            Federal Secretariat, Port Harcourt
+            Port Harcourt
           </figcaption>
           <button
             type="button"
@@ -55,24 +55,38 @@ export default function WelcomePopup() {
         </figure>
 
         <div className="space-y-4 p-5 sm:p-8">
-          <h2 id="welcome-popup-title" className="text-2xl font-bold tracking-tight sm:text-3xl">
+          <h2
+            id="welcome-popup-title"
+            className="text-2xl font-bold tracking-tight sm:text-3xl"
+          >
             Welcome to Eniolajun Global Integrated Services Ltd
           </h2>
-          <p id="welcome-popup-description" className="text-base text-slate-700">
+          <p
+            id="welcome-popup-description"
+            className="text-base text-slate-700"
+          >
             We provide estate management, facility operations, and property
-            consultancy for residential and commercial properties across Nigeria.
+            consultancy for residential and commercial properties across
+            Nigeria.
           </p>
 
           <div className="space-y-2 rounded-xl bg-slate-50 p-4 text-sm text-slate-700">
             <div className="flex items-start gap-2">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-emerald-700" aria-hidden="true" />
+              <MapPin
+                className="mt-0.5 size-4 shrink-0 text-emerald-700"
+                aria-hidden="true"
+              />
               <p>
-                <strong>Head office</strong><br />
+                <strong>Head office</strong>
+                <br />
                 No. 12 Liberty Drive, off Alcon Road, Woji, Port Harcourt,
                 Rivers State, Nigeria.
               </p>
             </div>
-            <a href="tel:+2349133493380" className="inline-flex items-center gap-2 font-semibold text-emerald-800 hover:underline">
+            <a
+              href="tel:+2349133493380"
+              className="inline-flex items-center gap-2 font-semibold text-emerald-800 hover:underline"
+            >
               <Phone className="size-4 shrink-0" aria-hidden="true" />
               +234 913 349 3380
             </a>
