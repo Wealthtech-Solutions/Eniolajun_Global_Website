@@ -30,19 +30,19 @@ export default function WelcomePopup() {
       onClick={(event) => {
         if (event.target === event.currentTarget) closePopup();
       }}
-      className="m-auto max-h-[90dvh] w-11/12 max-w-2xl overflow-auto overscroll-contain rounded-2xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/75"
+      className="m-auto max-h-[90dvh] w-11/12 max-w-xl overflow-auto overscroll-contain rounded-2xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-slate-950/75"
     >
       <div>
         <figure className="relative bg-slate-100">
           <img
-            src="/images/corporate/port-harcourt-federal-secretariat.jpg"
-            alt="Exterior of the Federal Secretariat building"
-            width="1156"
-            height="869"
-            className="h-36 w-full object-cover object-top sm:h-56"
+            src="/images/corporate/eniolajun-office-illustration.jpg"
+            alt="Compact office exterior with the Eniolajun Global Integrated Services Ltd sign by the entrance"
+            width="1400"
+            height="700"
+            className="h-32 w-full object-cover object-[center_40%] sm:h-44"
           />
           <figcaption className="absolute bottom-3 left-3 rounded bg-slate-950/85 px-2 py-1 text-xs font-medium text-white">
-            Port Harcourt
+            Port-Harcourt
           </figcaption>
           <button
             type="button"
